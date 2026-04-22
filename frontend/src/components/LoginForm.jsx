@@ -13,19 +13,40 @@ export default function LoginForm({ onAuthenticated }) {
   const [error, setError] = useState("");
 
   async function handleSubmit(event) {
-    event.preventDefault();
-    setLoading(true);
-    setError("");
+  event.preventDefault();
+  setLoading(true);
+  setError("");
 
-    try {
-      const response = await api.post("/api/auth/login", formData);
-      onAuthenticated(response.data);
-    } catch (requestError) {
-      setError(requestError.response?.data?.message || "Unable to sign in.");
-    } finally {
-      setLoading(false);
+  try {
+    const response = await api.post("/api/auth/login", {
+  email: formData.email.toLowerCase(), // ✅ FIX
+  password: formData.password
+});
+
+    // 🔍 Debug (optional - remove later)
+    console.log("LOGIN RESPONSE:", response.data);
+
+    // ✅ Save token safely
+    if (response.data?.token) {
+      localStorage.setItem("smartcrm_token", response.data.token);
+    } else {
+      console.warn("No token received from backend");
     }
-  }
+
+    // ✅ Continue login
+    onAuthenticated(response.data);
+
+  } catch (requestError) {
+  console.error("FULL ERROR:", requestError);
+  console.error("RESPONSE:", requestError.response);
+
+  setError(
+    requestError.response?.data?.message ||
+    JSON.stringify(requestError.response?.data) ||
+    "Unable to sign in."
+  );
+}
+}
 
   return (
     <div className="glass-panel mx-auto w-full max-w-md rounded-[28px] border border-white/60 p-8 shadow-card">

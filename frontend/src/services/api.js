@@ -1,17 +1,24 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:5000/api"
+  baseURL: "http://127.0.0.1:5000", // 👈 NO /api here
+  headers: {
+    "Content-Type": "application/json",
+  },
 });
 
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("smartcrm_token");
+// Attach token automatically (for protected routes)
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem("smartcrm_token");
 
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
 
-  return config;
-});
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
 
 export default api;
