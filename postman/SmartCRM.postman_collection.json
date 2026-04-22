@@ -1,0 +1,146 @@
+{
+  "info": {
+    "name": "Smart CRM",
+    "_postman_id": "51c6d3e7-7339-45b7-b5e4-4c63b4d6a001",
+    "description": "Postman collection for Smart CRM with AI-based Stock Recommendation System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@smartcrm.ai\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "register"]
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@smartcrm.ai\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Get Leads",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/get-leads",
+          "host": ["{{baseUrl}}"],
+          "path": ["get-leads"]
+        }
+      }
+    },
+    {
+      "name": "Add Lead",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sarah Connor\",\n  \"email\": \"sarah@example.com\",\n  \"budget\": 72,\n  \"interest\": 80,\n  \"engagement\": 76,\n  \"risk_level\": \"medium\",\n  \"status\": \"new\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/add-lead",
+          "host": ["{{baseUrl}}"],
+          "path": ["add-lead"]
+        }
+      }
+    },
+    {
+      "name": "Get Stocks",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/stocks",
+          "host": ["{{baseUrl}}"],
+          "path": ["stocks"]
+        }
+      }
+    },
+    {
+      "name": "Get Recommendation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"leadId\": \"paste-lead-id-here\",\n  \"symbol\": \"AAPL\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/get-recommendation",
+          "host": ["{{baseUrl}}"],
+          "path": ["get-recommendation"]
+        }
+      }
+    }
+  ]
+}

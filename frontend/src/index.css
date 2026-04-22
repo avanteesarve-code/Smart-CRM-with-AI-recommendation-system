@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #10221c;
+  background:
+    radial-gradient(circle at top left, rgba(184, 225, 221, 0.9), transparent 30%),
+    linear-gradient(135deg, #f7f1df 0%, #f6fbf8 55%, #eaf6f2 100%);
+  font-family: "Trebuchet MS", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.glass-panel {
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.7);
+}
